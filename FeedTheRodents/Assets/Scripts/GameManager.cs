@@ -10,6 +10,7 @@ public class GameManager : MonoBehaviour
     GameObject[] Mice = new GameObject[5];
     GameObject[] Hamsters = new GameObject[5];
     GameObject[] Squirrels = new GameObject[5];
+    bool[] filledPos = new bool[8];
     public RectTransform[] holePosition = new RectTransform[8];
     public Transform Canvas;
 
@@ -41,54 +42,6 @@ public class GameManager : MonoBehaviour
             Squirrels[i].SetActive(false);
         }
     }
-    //IEnumerator RodentPlacement()
-    //{
-    //    int aciveRodents = Random.Range(0, 5);
-    //    while (numOfRodents < 5)
-    //    {
-    //        for (int i = 0; i < aciveRodents; i++)
-    //        {
-    //            int rodentType = Random.Range(0, 3);
-    //            if(rodentType == 0)
-    //            {
-    //                Mice[i].SetActive(true);
-    //                Mice[i].transform.position = holePosition[Random.Range(0, 8)].position;
-    //                numOfRodents++;
-    //            }
-    //            else if(rodentType == 1)
-    //            {
-    //                Hamsters[i].SetActive(true);
-    //                Hamsters[i].transform.position = holePosition[Random.Range(0, 8)].position;
-    //                numOfRodents++;
-    //            }
-    //            else
-    //            {
-    //                Squirrels[i].SetActive(true);
-    //                Squirrels[i].transform.position = holePosition[Random.Range(0, 8)].position;
-    //                numOfRodents++;
-    //            }
-    //        }
-    //        yield return new WaitForSeconds(5);
-    //        for (int i = 0; i < Mice.Length; i++)
-    //        {
-    //            if (Mice[i].activeInHierarchy)
-    //            {
-    //                Mice[i].SetActive(false);
-    //                numOfRodents--;
-    //            }
-    //            if (Hamsters[i].activeInHierarchy)
-    //            {
-    //                Hamsters[i].SetActive(false);
-    //                numOfRodents--;
-    //            }
-    //            if (Squirrels[i].activeInHierarchy)
-    //            {
-    //                Squirrels[i].SetActive(false);
-    //                numOfRodents--;
-    //            }
-    //        }
-    //    }
-    //}
     void RodentPlacement()
     {
         int aciveRodents = Random.Range(1, 6);
@@ -98,14 +51,18 @@ public class GameManager : MonoBehaviour
             if (Mice[i].activeInHierarchy)
             {
                 Mice[i].SetActive(false);
+                filledPos[i] = false;
             }
             if (Hamsters[i].activeInHierarchy)
             {
                 Hamsters[i].SetActive(false);
+                filledPos[i] = false;
             }
             if (Squirrels[i].activeInHierarchy)
             {
                 Squirrels[i].SetActive(false);
+                filledPos[i] = false;
+
             }
         }
         for (int i = 0; i < aciveRodents; i++)
@@ -114,18 +71,32 @@ public class GameManager : MonoBehaviour
             if (rodentType == 0)
             {
                 Mice[i].SetActive(true);
-                Mice[i].transform.position = holePosition[Random.Range(0, 8)].position;
+                ChoosePosition(Mice[i]);
             }
             else if (rodentType == 1)
             {
                 Hamsters[i].SetActive(true);
-                Hamsters[i].transform.position = holePosition[Random.Range(0, 8)].position;
+                ChoosePosition(Hamsters[i]);
             }
             else
             {
                 Squirrels[i].SetActive(true);
-                Squirrels[i].transform.position = holePosition[Random.Range(0, 8)].position;
+                ChoosePosition(Squirrels[i]);
             }
         }
+    }
+    void ChoosePosition(GameObject rodent)
+    {
+        int randomPos = Random.Range(0, 8);
+        while (filledPos[randomPos])
+        {
+            randomPos = Random.Range(0, 8);
+        }
+        rodent.transform.position = holePosition[randomPos].position;
+        if (holePosition[randomPos].anchoredPosition.x > 0)
+        {
+            rodent.transform.localScale += new Vector3(-2 * rodent.transform.localScale.x, 0, 0);
+        }
+        filledPos[randomPos] = true;
     }
 }
