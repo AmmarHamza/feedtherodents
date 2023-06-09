@@ -11,15 +11,12 @@ public class Score : MonoBehaviour
     void Start()
     {
         ScoreText = GetComponent<TextMeshProUGUI>();
-        score = -15;
+        score = 0;
     }
 
     // Update is called once per frame
     void Update()
     {
-        if(score >= 0)
-        {
-            ScoreText.text = score.ToString();
-        }
+        ScoreText.text = score.ToString();
     }
 }

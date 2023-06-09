@@ -11,6 +11,7 @@ public class RandomNutCreation : MonoBehaviour
     {
         random = Random.Range(0, nuts.Length);
         nuts[random].SetActive(true);
+        gameObject.tag = nuts[random].name;
     }
     private void OnDisable()
     {

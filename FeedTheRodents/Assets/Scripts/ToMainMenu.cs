@@ -8,13 +8,13 @@ public class ToMainMenu : MonoBehaviour
     public Leaderboard leaderboard;
    public void MainMenu()
     {
-        SceneManager.LoadScene("MainMenu");
         leaderboard.SaveLeaderboard();
+        SceneManager.LoadScene("MainMenu");
     }
 
     public void Reset()
     {
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         leaderboard.SaveLeaderboard();
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }
