@@ -9,13 +9,13 @@ EditorBuildSettings:
     path: Assets/Scenes/SampleScene.unity
     guid: 2cda990e2423bbf4892e6590ba056729
   - enabled: 1
-    path: Assets/Scenes/MainGame.unity
-    guid: 3eb039b79a5635d4bb871ab31155aca8
-  - enabled: 1
     path: Assets/Scenes/MainMenu.unity
     guid: 3fc8acdd13e6c734bafef6554d6fdbcd
   - enabled: 1
     path: Assets/Scenes/Settings.unity
     guid: b392e94fd925c084d97dceb26a0b79df
+  - enabled: 1
+    path: Assets/Scenes/MainGame.unity
+    guid: 3eb039b79a5635d4bb871ab31155aca8
   m_configObjects:
     com.unity.adaptiveperformance.simulator.provider_settings: {fileID: 11400000, guid: 1ddc256b06720464db94377acc23677a, type: 2}
