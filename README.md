@@ -1,6 +1,40 @@
 # FeedTheRodents
 
+## Overview
 
+**FeedTheRodents** is a 2D arcade-style game developed in Unity. The player manages a small store of nuts and must serve incoming rodents by selecting and delivering the correct nut type they request. Each rodent appears with a speech bubble showing which nut it wants; the player clicks or taps on the matching nut icon to feed it before it grows impatient. The goal is to serve as many rodents as possible, rack up points, and avoid penalties for wrong or late deliveries.
+
+## Technical Description
+
+- **Rodent Spawning & Requests**  
+  `RodentSpawner` periodically instantiates rodent prefabs at the left or right side of the play area. Each `Rodent` has a `RodentController` script that assigns it a random nut request from a defined `NutType` enum and displays the request in a UI speech bubble.
+
+- **Input & Feeding**  
+  The player’s nut inventory is represented by UI buttons or icons. Clicking/tapping a nut icon invokes `GameManager.FeedRodent(NutType)`, which checks the front-most rodent’s request. A correct match calls `RodentController.OnFed(true)`, awarding points; a mismatch or timeout calls `RodentController.OnFed(false)`, deducting points or ending the game.
+
+- **Scoring & Lives**  
+  `GameManager` tracks score and remaining lives. Correct feeds increase the score (configurable per nut type); wrong feeds or letting a rodent wait too long reduces lives. When lives reach zero, the game enters Game Over.
+
+- **Difficulty Scaling**  
+  As the player’s score increases, `GameManager` decreases the spawn interval and increases the variety of nut requests, making the game progressively more challenging.
+
+- **Object Pooling**  
+  `ObjectPooler` manages reusable pools of rodent prefabs and UI speech bubbles to minimize instantiation overhead. Deactivated objects are returned to the pool when a rodent exits or is fed.
+
+- **Audio Management**  
+  `AudioManager` plays background music and sound effects (rodent arrival, success chime, error buzz) using Unity **AudioSource** components. Volume levels and clips are configurable in the inspector.
+
+- **UI & State Management**  
+  `GameManager` handles core states (Menu, Playing, GameOver). `UIManager` displays score, lives, and game-state screens, and routes button callbacks for “Start”, “Restart”, and “Quit”.
+
+- **Scene & Prefabs**  
+  The main scene (`MainScene.unity`) includes prefabs for:  
+  - **Rodent**: `CircleCollider2D`, `RodentController`, animated sprites.  
+  - **NutButton**: UI button linked to a `NutType`.  
+  - **UI Canvas**: Score display, lives icons, speech bubbles, and menu panels managed by `UIManager`.  
+
+- **Build Targets & Settings**  
+  Configured for Windows, macOS, WebGL, and Android. Input mappings, quality levels, and resolution presets are defined under **Project Settings** to ensure consistent performance.
 
 ## Getting started
 
